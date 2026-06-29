@@ -44,7 +44,7 @@ export const ContentLayout = React.forwardRef<
   ) => {
     return (
       <div
-        className={cn("flex h-full flex-1 flex-col px-1", className)}
+        className={cn("flex h-full flex-1 flex-col pl-3 md:pl-1", className)}
         {...props}
       >
         {showHeader && (

@@ -7,3 +7,4 @@ export * from "./user-nav";
 export * from "./sidebar-toggle";
 export * from "./theme-toggle";
 export * from "./sidebar-layout";
+export * from "./header-search";

@@ -268,7 +268,7 @@ export function ScenarioHeroCard({
               className="w-full max-w-60"
             >
               {isStarting ? (
-                <Loader2 className="size-5 animate-spin" />
+                <Loader2 strokeWidth={2.5} className="size-6 animate-spin" />
               ) : (
                 scenario.playButtonLabel
               )}

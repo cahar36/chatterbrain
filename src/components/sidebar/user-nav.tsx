@@ -27,7 +27,7 @@ type UserNavProps = {
   showThemeToggle?: boolean;
 };
 export function UserNav({ showThemeToggle = true }: UserNavProps) {
-  const { user, profile } = useUser();
+  const {user, profile} = useUser();
   return (
     <div className="flex items-center gap-3">
       <DropdownMenu>

@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { HeaderSearch } from "./header-search";
-import { UserNav } from "./user-nav";
+import { useIsMobile } from "@/hooks";
+import { SheetMenu, HeaderSearch, UserNav } from "./";
 
 interface NavbarProps {
   title?: string | React.ReactNode;
@@ -27,12 +27,12 @@ export function ContentHeader({
   showUserNav = true,
 }: NavbarProps) {
   const router = useRouter();
-
+  const isMobile = useIsMobile();
   return (
     <header className={cn("relative top-0 z-50 w-full pt-4 pr-3", className)}>
       <div
-        className={cn("bg-background flex w-full items-center justify-between")}
-      >
+        className={cn("bg-background gap-3 flex w-full items-center justify-between")}
+      > {isMobile && <SheetMenu />}
         {showSearch ? <HeaderSearch /> : <div />}
         {showUserNav ? <UserNav showThemeToggle={showThemeToggle} /> : <div />}
       </div>

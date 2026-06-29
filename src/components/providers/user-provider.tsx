@@ -14,7 +14,9 @@ type UserContextType = {
   user: User;
   profile: ProfileDetailResult;
 };
-const UserContext = createContext<UserContextType | undefined>(undefined);
+
+
+export const UserContext = createContext<UserContextType | undefined>(undefined);
 
 type UserProviderProps = {
   children: React.ReactNode;
@@ -99,9 +101,7 @@ export function UserProvider({ children }: UserProviderProps) {
 
   if (needsOnboarding && !isOnboardingRoute) {
     return (
-      <div className="centered">
-        <LoadingState />
-      </div>
+        <LoadingState variant="page" />
     );
   }
 

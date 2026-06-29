@@ -217,7 +217,7 @@ export function ChitterChatDock() {
       <AnimatePresence mode="sync">
         {!isOpen && (
           <Button
-            className="hover:bg-tertiary fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 rounded-[999] border-2 pr-1 text-xl font-bold hover:scale-105 md:bottom-6"
+            className="hover:bg-tertiary fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 rounded-[999] border-2 p-1 sm:pl-7 text-xl font-bold hover:scale-105 md:bottom-6"
             type="button"
             variant="tertiary"
             size="lg"

@@ -96,7 +96,7 @@ export function OnboardingFlow({ userId }: OnboardingFlowProps) {
                 onClick={() => goNext(false)}
               >
                 {isLoading ? (
-                  <Loader2 className="animate-spin" />
+                  <Loader2 strokeWidth={2.5} className="size-6 animate-spin" />
                 ) : isLastStep ? (
                   "Finish"
                 ) : (

@@ -10,7 +10,7 @@ export function LoadingState({
   if (variant === "page") {
     return (
       <div className="bg-background text-primary-300 flex h-screen w-screen items-center justify-center">
-        <Loader2 strokeWidth={2.5} className="size-12 animate-spin" />
+        <Loader2 strokeWidth={2.5} className="size-10 animate-spin" />
       </div>
     );
   }

@@ -200,7 +200,7 @@ export function CatchAllPage({
                 Or explore one of these
               </h2>
 
-              <div className="grid grid-cols-2 grid-rows-2 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {Object.entries(exploreCards).map(([slug, domain], index) => (
                   <DomainCard
                     index={index}
