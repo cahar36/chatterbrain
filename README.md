@@ -1,0 +1,88 @@
+# Chatterbrain
+
+Chatterbrain is a social-skills practice app built for autistic users who want a safe place to rehearse real conversations before they happen. Many social situations — setting a boundary with a roommate, talking to a new coworker, responding when someone is upset — are hard to practice without real stakes. You can’t easily “try again” in the moment, and generic chatbots don’t simulate how another person actually talks back. Chatterbrain fills that gap with structured, judgment-free practice you can repeat until a response feels right.
+
+## What it does
+
+Users can browse scenarios by social domain (conflict, work, friendships, and more), choose an AI actor with its own personality and voice, and run an encounter: a back-and-forth conversation with adjustable difficulty from Gentle to Realistic to Difficult. While practicing, Chitter helpers offer targeted support — like spotting social cues, checking tone, rephrasing a draft, or suggesting possible replies. You can type or speak your responses. When an encounter ends, you get a review with skill-based feedback and can replay to try a different approach. Chatterbrain turns social practice into something repeatable, private, and low-pressure — closer to a rehearsal space than a lecture.
+
+---
+
+## Product taxonomy
+
+| Concept           | What it is                                                   | Examples                                                     |
+| ----------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| **Social Domain** | Browse/recommendation grouping (many-to-many with scenarios) | Handling Conflict, Meeting Someone New, Workplace            |
+| **Scenario**      | Primary content — a specific social situation to practice    | Meeting Your New Coworker, Confronting a Disruptive Roommate |
+| **Encounter**     | A user's run through a scenario                              | Start Encounter, Resume Encounter, Review Encounter          |
+| **Actor**         | AI persona with voice and traits                             | Hurt Friend, Blunt Roommate                                  |
+| **Helper**        | Reusable conversation aid during/after an encounter          | Tone Analyzer, Rephraser, Cue Detector                       |
+| **Practice Lane** | Mode of practice (on each scenario)                          | Quick Rounds, Encounter, Group Chat Lab, Skill Drills        |
+
+**Domains ⇄ Scenarios** (many-to-many). **Scenario → Encounter** (one user run). Helpers are separate from the taxonomy.
+
+---
+
+## Tech stack
+
+- **Framework:** [Next.js](https://nextjs.org) (App Router)
+- **UI:** React 19, Tailwind CSS, [shadcn/ui](https://ui.shadcn.com)
+- **Data:** PostgreSQL via [Prisma](https://www.prisma.io)
+- **Auth:** [Supabase Auth](https://supabase.com/docs/guides/auth)
+- **AI:** OpenAI (dialogue, analysis), ElevenLabs (TTS), speech-to-text API routes
+- **Client state:** XState (encounter turn flow), TanStack Query, Zustand (helpers/UI)
+- **Tests:** Vitest, Playwright
+
+---
+
+## Getting started
+
+```bash
+npm install
+npm run prisma:all     # migrate + generate client
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+| Script                    | Description              |
+| ------------------------- | ------------------------ |
+| `npm run dev`             | Development server       |
+| `npm run build`           | Production build         |
+| `npm run prisma:migrate`  | Apply migrations         |
+| `npm run prisma:generate` | Regenerate Prisma client |
+| `npm run test`            | Vitest                   |
+
+---
+
+## Repository layout
+
+```
+src/
+├── app/                    # Routes (thin pages)
+│   └── (app)/
+│       ├── practice/       # Practice scenarios and browse Practice Lanes
+│       └── library/        # Chatterbrain Library
+├── actions/                # Server actions → read services / use cases
+│   ├── scenario/
+│   ├── auth/
+│   └── encounter/
+├── composition/            # make* factories
+├── features/
+│   ├── domain/             # Social Domain browse
+│   ├── scenario/           # Scenario catalog (primary content)
+│   ├── encounter/          # Encounter engine + persistence
+│   ├── helper/             # Helper registry
+│   ├── actor/
+├── components/             # Shared UI + providers
+├── lib/                    # db, constants, queries
+└── types/                  # Shared enums (practice.types)
+```
+
+Bounded contexts follow clean architecture: `domain` → `application` → `infrastructure` → `presentation`.
+
+---
+
+## User-facing language
+
+Use: **Domain**, **Scenario**, **Encounter**, **Actor**, **Helper**, **Practice Lane**.
