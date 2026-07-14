@@ -13,14 +13,14 @@ type SidebarLayoutProps = {
 export function SidebarLayout({ children }: SidebarLayoutProps) {
   const sidebar = useStore(useSidebar, (x) => x);
   if (!sidebar) return null;
-  const { getOpenState, settings } = sidebar;
+  const { getOpenState } = sidebar;
   return (
     <SearchProvider>
       <Sidebar />
       <main
         className={cn(
           "flex min-h-0 w-full flex-1 flex-col overflow-hidden! transition-[padding-left] duration-300 ease-in-out",
-          !settings.disabled && (!getOpenState() ? "md:pl-[95px]" : "md:pl-48"),
+          !getOpenState() ? "md:pl-[95px]" : "md:pl-48",
         )}
       >
         <Suspense

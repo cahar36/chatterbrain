@@ -83,6 +83,7 @@ export function AuthProvider({ children, initialUser }: AuthProviderProps) {
       setUser(result.data);
       router.push("/home");
       router.refresh();
+      setIsLoading(false);
     },
     [router],
   );
@@ -103,6 +104,8 @@ export function AuthProvider({ children, initialUser }: AuthProviderProps) {
       setUser(result.data);
       router.push("/home");
       router.refresh();
+      setIsLoading(false);
+
     },
     [router],
   );
@@ -120,6 +123,7 @@ export function AuthProvider({ children, initialUser }: AuthProviderProps) {
     router.push("/auth/login");
     router.refresh();
     setUser(null);
+    setIsLoading(false);
   }, [router]);
 
   const value = {
